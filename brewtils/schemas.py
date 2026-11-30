@@ -553,11 +553,11 @@ class GardenSchema(BaseSchema):
         fields.Nested(lambda: ConnectionSchema()), allow_none=True
     )
     systems = fields.List(fields.Nested(lambda: SystemSchema()), allow_none=True)
-    has_parent = fields.Bool(allow_none=True)
-    parent = fields.Str(allow_none=True)
+    has_upstream = fields.Bool(allow_none=True)
+    upstream = fields.Str(allow_none=True)
     # TODO: Figure out why we had parent excluded in:
     # fields.Nested(lambda: GardenSchema(exclude=("parent",))), allow_none=True
-    children = fields.List(fields.Nested(lambda: GardenSchema()), allow_none=True)
+    downstream = fields.List(fields.Nested(lambda: GardenSchema()), allow_none=True)
     metadata = fields.Dict(allow_none=True)
     default_user = fields.Str(allow_none=True)
     shared_users = fields.Bool(allow_none=True)
@@ -704,6 +704,7 @@ class UserSchema(BaseSchema):
     metadata = fields.Dict(allow_none=True)
     protected = fields.Boolean(allow_none=True)
     file_generated = fields.Boolean(allow_none=True)
+    preferences = fields.Dict(allow_none=True)
 
 
 model_schema_map.update(

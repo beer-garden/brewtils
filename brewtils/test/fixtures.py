@@ -684,6 +684,7 @@ def user_dict(role_dict, upstream_role_dict, alias_user_map_dict):
         "metadata": {},
         "protected": False,
         "file_generated": False,
+        "preferences": {"theme": "dark"},
     }
 
 
@@ -1038,9 +1039,9 @@ def garden_dict(
         "connection_type": "http",
         "receiving_connections": [connection_dict],
         "publishing_connections": [connection_publishing_dict],
-        "parent": None,
-        "has_parent": False,
-        "children": [],
+        "upstream": None,
+        "has_upstream": False,
+        "downstream": [],
         "metadata": {},
         "default_user": None,
         "shared_users": True,

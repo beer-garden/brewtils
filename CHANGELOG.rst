@@ -1,6 +1,12 @@
 Brewtils Changelog
 ==================
 
+TBD
+------
+TBD
+
+- Renamed Garden model fields parent, has_parent, and children to upstream, has_upstream, downstream (#600)
+
 3.35.0
 ------
 9/1/2026

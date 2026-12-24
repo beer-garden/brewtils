@@ -490,8 +490,6 @@ class StatusHistory(BaseModel):
     def __lt__(self, other) -> bool:
         return other.is_newer(self)
 
-    
-
 
 class StatusInfo(BaseModel):
     schema = "StatusInfoSchema"
@@ -516,7 +514,7 @@ class StatusInfo(BaseModel):
 
         if max_history and max_history > 0 and len(self.history) > max_history:
             self.history.sort()
-            self.history = self.history[:(max_history * -1)]  # noqa
+            self.history = self.history[: (max_history * -1)]  # noqa
 
     def __str__(self):
         return self.heartbeat

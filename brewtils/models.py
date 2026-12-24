@@ -487,6 +487,11 @@ class StatusHistory(BaseModel):
 
         return False
 
+    def __lt__(self, other) -> bool:
+        return other.is_newer(self)
+
+    
+
 
 class StatusInfo(BaseModel):
     schema = "StatusInfoSchema"
@@ -501,13 +506,17 @@ class StatusInfo(BaseModel):
             or not self.history
             or (status == "NOT_CONFIGURED" and status != self.history[-1].status)
         ):
+            self.history.sort()
+            if self.history[0].status == status:
+                self.history.pop()
             self.heartbeat = datetime.now(UTC)
             self.history.append(
                 StatusHistory(status=copy.deepcopy(status), heartbeat=self.heartbeat)
             )
 
         if max_history and max_history > 0 and len(self.history) > max_history:
-            self.history = self.history[(max_history * -1) :]  # noqa
+            self.history.sort()
+            self.history = self.history[:(max_history * -1)]  # noqa
 
     def __str__(self):
         return self.heartbeat
